@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+*.zip
+*.sqlite*
+.env
+KHAO-SAT-GIAO-DIEN.md

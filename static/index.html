@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Trạm mạng · Proxies</title><link rel="stylesheet" href="/static/style.css"><script defer src="/static/desk.js"></script></head>
+<body>
+<aside><strong class="brand"><span class="mark" aria-hidden="true">⇄</span> Trạm mạng</strong>
+<nav aria-label="Điều hướng"><button id="navProxy" aria-current="page">Danh sách proxy</button><button id="navClient">Thiết bị EarnApp</button></nav></aside>
+<main><header><span>Bảng điều khiển</span><span>Máy cục bộ</span></header>
+<section id="proxyPage"><div class="heading"><div><h1>Proxies</h1><p>Kiểm tra kết nối, IP đầu ra và độ trễ qua từng proxy.</p></div><button class="primary" id="add">+ Nhập proxy</button></div>
+<div class="metrics">
+<div><span>Tổng proxy</span><strong id="total">0</strong></div>
+<div><span>Kết nối được</span><strong id="good">0</strong></div>
+<div><span>Kiểm tra lỗi</span><strong id="bad">0</strong></div>
+<div><span>Nhóm trùng IP</span><strong id="groups">0</strong></div></div>
+<div class="panel"><div class="tools"><input id="search" type="search" aria-label="Tìm host hoặc IP" placeholder="Tìm host hoặc IP…">
+<select id="filter" aria-label="Lọc kết quả"><option value="all">Mọi trạng thái</option><option value="new">Chưa kiểm</option><option value="ok">Kết nối được</option><option value="bad">Lỗi</option><option value="dup">Trùng IP</option></select>
+<button id="check" disabled>Check tất cả</button><button id="cancel" hidden>Dừng</button></div>
+<div class="scroll"><table><thead><tr><th>Proxy</th><th>Giao thức</th><th>Kết quả</th><th>IP đầu ra</th><th>Thời gian đo</th><th>Lần kiểm</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p class="empty" id="empty">Chưa có proxy. Chọn “Nhập proxy” để thêm danh sách.</p>
+<footer><small id="count">0 proxy</small><div><button id="prev" aria-label="Trang trước">‹</button><span id="page">1 / 1</span><button id="next" aria-label="Trang sau">›</button></div></footer></div></section>
+<section id="clientPage" hidden><h1>Thiết bị EarnApp</h1><p>Quản lý client chính thức trên máy Linux đang chạy Trạm mạng.</p><div class="client"><h2>Client Linux</h2><p id="clientStatus">Đang đọc…</p><div class="actions"><button id="startClient" disabled>Bắt đầu</button><button id="stopClient" disabled>Dừng client</button><button id="refreshClient">Đọc lại trạng thái</button></div><a href="https://help.earnapp.com/hc/en-us/articles/10199566186385" target="_blank" rel="noopener noreferrer">Cài và liên kết thiết bị ↗</a> · <a href="https://earnapp.com/dashboard" target="_blank" rel="noopener noreferrer">Mở tài khoản EarnApp ↗</a></div></section>
+<p id="message" role="status" aria-live="polite"></p></main>
+<dialog id="importBox"><form id="importForm"><div class="dialogTitle"><h2>Nhập proxy</h2><button type="button" class="close" aria-label="Đóng">×</button></div>
+<label>Giao thức cho dòng chưa có tiền tố<select id="scheme"><option value="http">HTTP</option><option value="socks5">SOCKS5</option></select></label>
+<label for="lines">Mỗi dòng một proxy</label><textarea id="lines" required spellcheck="false" rows="8" placeholder="host:port&#10;host:port:user:pass&#10;socks5://user:pass@host:port"></textarea>
+<p class="hint">Thông tin xác thực được lưu trong cơ sở dữ liệu riêng của tài khoản máy này.</p>
+<p id="importMsg" role="status"></p><button type="submit" class="primary">Nhập danh sách</button></form></dialog>
+<dialog id="detailBox"><div class="dialogTitle"><h2>Chi tiết proxy</h2><button class="close" aria-label="Đóng">×</button></div><dl id="details"></dl><button id="oneCheck" class="primary">Check proxy này</button></dialog>
+</body></html>

@@ -1,0 +1,33 @@
+name: Ubuntu install
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install on Ubuntu
+        run: sudo bash install.sh
+      - name: Verify HTTPS, login, API and reinstall
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo install -m 0644 /etc/proxy-desk/tls.crt "$RUNNER_TEMP/proxy-desk.crt"
+          password=$(sudo cat /etc/proxy-desk/admin-password)
+          echo "::add-mask::$password"
+          base=https://127.0.0.1:5555
+          client=(curl --cacert "$RUNNER_TEMP/proxy-desk.crt" -sS)
+          for endpoint in / /api/proxies /static/desk.js; do
+            test "$("${client[@]}" -o /dev/null -w '%{http_code}' "$base$endpoint")" = 401
+          done
+          test "$("${client[@]}" -u admin:incorrect -o /dev/null -w '%{http_code}' "$base/")" = 401
+          "${client[@]}" -fu "admin:$password" "$base/" | grep -F 'Trạm mạng'
+          "${client[@]}" -fu "admin:$password" -H 'X-Proxy-Desk: 1' -H 'Content-Type: application/json' \
+            -d '{"lines":"example.org:3128"}' "$base/api/import" | jq -e '.added == 1'
+          sudo bash install.sh
+          systemctl is-active --quiet proxy-desk
+          systemctl is-enabled --quiet proxy-desk
+          ip=$(hostname -I | awk '{print $1}')
+          "${client[@]}" --noproxy '*' -fu "admin:$password" "https://$ip:5555/api/proxies" | jq -e '.rows[0].endpoint == "example.org:3128"'
