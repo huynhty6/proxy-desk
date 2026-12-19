@@ -37,7 +37,7 @@ if [[ ! -s "$settings/admin-password" ]]; then
   openssl rand -hex 16 > "$settings/admin-password.new"
   mv "$settings/admin-password.new" "$settings/admin-password"
 fi
-if [[ ! -s "$settings/tls.key" || ! -s "$settings/tls.crt" ]]; then
+if [[ ! -s "$settings/tls.key" || ! -s "$settings/tls.crt" ]] || ! openssl x509 -in "$settings/tls.crt" -checkend 86400 -noout >/dev/null; then
   sans="IP:127.0.0.1,DNS:localhost"
   while read -r addr; do
     [[ -z "$addr" ]] || sans+=",IP:$addr"
@@ -49,6 +49,7 @@ if [[ ! -s "$settings/tls.key" || ! -s "$settings/tls.crt" ]]; then
   mv "$settings/tls.crt.new" "$settings/tls.crt"
 fi
 install -m 0644 proxy-desk.service /etc/systemd/system/proxy-desk.service
+systemd-analyze verify /etc/systemd/system/proxy-desk.service
 systemctl daemon-reload
 systemctl enable proxy-desk.service
 systemctl restart proxy-desk.service

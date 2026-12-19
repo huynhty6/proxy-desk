@@ -11,7 +11,7 @@ Environment=PROXY_DESK_DATA=/var/lib/proxy-desk
 LoadCredential=admin-password:/etc/proxy-desk/admin-password
 LoadCredential=tls.key:/etc/proxy-desk/tls.key
 LoadCredential=tls.crt:/etc/proxy-desk/tls.crt
-ExecStart=/opt/proxy-desk/venv/bin/gunicorn --workers 1 --threads 8 --bind 0.0.0.0:5555 --certfile %d/tls.crt --keyfile %d/tls.key "server:create_app()"
+ExecStart=/opt/proxy-desk/venv/bin/gunicorn --workers 1 --threads 8 --bind 0.0.0.0:5555 --certfile ${CREDENTIALS_DIRECTORY}/tls.crt --keyfile ${CREDENTIALS_DIRECTORY}/tls.key "server:create_app()"
 Restart=on-failure
 RestartSec=3
 UMask=0077
